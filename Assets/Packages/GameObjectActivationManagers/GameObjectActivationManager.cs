@@ -14,17 +14,42 @@ namespace GameObjectActivationManagers
 
         public abstract bool Initialize();
 
-        protected void Start()
+        // NOTE:
+        // Deactivating this GameObject or its ancestors also deactivates this manager.
+        // Use this to exclude them from the targets.
+        protected bool IsSelfOrAncestor(GameObject target)
         {
-            Initialize();
+            return transform.IsChildOf(target.transform);
+        }
+
+        protected virtual void Start()
+        {
+            if (!IsInitialized)
+            {
+                Initialize();
+            }
+
             SetActive(activeOnStart);
         }
 
         public void SetActive(bool value)
         {
+            if (!IsInitialized)
+            {
+                Initialize();
+            }
+
+            if (GameObjects == null)
+            {
+                return;
+            }
+
             foreach (var gameObject in GameObjects)
             {
-                gameObject.SetActive(value);
+                if (gameObject != null)
+                {
+                    gameObject.SetActive(value);
+                }
             }
         }
     }

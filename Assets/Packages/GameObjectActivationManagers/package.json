@@ -3,7 +3,7 @@
     "displayName": "GameObject Activation Managers", 
     "version"    : "1.0.0",
     "unity"      : "2022.3",
-    "description": "Manage the active state of a specific GameObjects.",
+    "description": "Manage the active state of specific GameObjects.",
     "author"     :
     {
         "name": "XJINE",
