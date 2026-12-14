@@ -5,10 +5,16 @@ namespace GameObjectActivationManagers
 {
     public abstract class GameObjectActivationManager : MonoBehaviour, IInitializable
     {
-        [SerializeField] private bool activeOnStart = false;
+        public enum StateOnStart
+        {
+            Inactive  = 0,
+            Active    = 1,
+            Unchanged = 2,
+        }
 
-        // NOTE:
-        // Initialize "GameObjects" property in Initialize method.
+        [SerializeField]
+        private StateOnStart stateOnStart = StateOnStart.Inactive;
+
         public IReadOnlyList<GameObject> GameObjects   { get; protected set; }
         public bool                      IsInitialized { get; protected set; }
 
@@ -29,7 +35,10 @@ namespace GameObjectActivationManagers
                 Initialize();
             }
 
-            SetActive(activeOnStart);
+            if (stateOnStart != StateOnStart.Unchanged)
+            {
+                SetActive(stateOnStart == StateOnStart.Active);
+            }
         }
 
         public void SetActive(bool value)
